@@ -6,4 +6,6 @@
 - **Account removal:** do not offer a fake delete-account button. Secure account deletion requires a privileged Supabase Edge Function; add it before exposing this action.
 - **No fabricated production content:** initial chat views query Supabase and show honest empty/loading/error states.
 - **Scope:** focus initial delivery on onboarding and functional 1:1 text messaging. Media, voice recording, disappearing messages, and advanced message actions remain later phases.
-- **Repository state:** workspace is not a Git repository at start; conventional commits can only be made if repository history is initialized and author configuration is available.
+- **Repository state:** workspace is now a Git repository with Conventional Commits; a GitHub remote/repository has not been configured.
+- **Credential handling:** do not reuse access tokens or passwords pasted into chat. Rotate them and store replacements only in ignored local files; never log or commit their values.
+- **Migrations:** use additive timestamped migrations for future changes, even when the initial migration is believed unapplied.
