@@ -37,7 +37,11 @@ export function ProfileSetup({ user }: { user: User }) {
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ['profile', user.id] });
     },
-    onError: (cause) => setError(cause.message || t('profileFailed')),
+    onError: (cause) => setError(
+      cause instanceof Error && cause.message === t('usernameInvalid')
+        ? t('usernameInvalid')
+        : t('profileFailed'),
+    ),
   });
 
   function submit(event: FormEvent<HTMLFormElement>) {

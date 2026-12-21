@@ -1,6 +1,8 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { AuthScreen } from './AuthScreen';
+
+vi.mock('../../lib/supabase', () => ({ supabase: null }));
 
 describe('AuthScreen', () => {
   it('explains how to configure Supabase instead of presenting a fake sign-in flow', () => {
