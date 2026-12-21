@@ -1,0 +1,17 @@
+{
+  "name": "Tchat",
+  "short_name": "Tchat",
+  "description": "A calmer space to stay close.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f8f6",
+  "theme_color": "#168f78",
+  "icons": [
+    {
+      "src": "./tchat-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
