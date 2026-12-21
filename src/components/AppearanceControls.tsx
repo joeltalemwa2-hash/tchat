@@ -37,7 +37,8 @@ export function AppearanceControls() {
       <select
         id="language-choice"
         className="language-select"
-        value={i18n.resolvedLanguage?.startsWith('fr') ? 'fr' : 'en'}
+        value={i18n.resolvedLanguage?.startsWith('es') ? 'es'
+          : i18n.resolvedLanguage?.startsWith('fr') ? 'fr' : 'en'}
         onChange={(event) => {
           localStorage.setItem('tchat-language', event.target.value);
           void i18n.changeLanguage(event.target.value);
@@ -45,6 +46,7 @@ export function AppearanceControls() {
       >
         <option value="en">EN</option>
         <option value="fr">FR</option>
+        <option value="es">ES</option>
       </select>
     </div>
   );

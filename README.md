@@ -100,6 +100,7 @@ The workflow builds with the repository-specific Vite base path. `HashRouter` ke
 | Media, voice notes, message actions, search, disappearing messages | Not done | Requires upload policies and additional verified flows. |
 | Installable PWA and offline shell | Partial | Manifest and shell caching are included; dynamic chat data requires connectivity. |
 | GitHub Pages static deployment | Partial | Automated workflow included; provisioning and live deployment are still pending. |
+| English/French/Spanish interface | Partial | Core resources and language switcher are implemented; remaining live feature strings require translation. |
 
 ## Security notes
 

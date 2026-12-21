@@ -11,17 +11,22 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "i18n:check": "node scripts/i18n-check.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.4",
     "@tanstack/react-query": "^5.87.1",
+    "framer-motion": "^15.0.3",
     "i18next": "^25.5.2",
+    "i18next-browser-languagedetector": "^8.3.2",
     "lucide-react": "^0.544.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-i18next": "^15.7.3",
     "react-router-dom": "^6.30.1",
+    "vite-plugin-pwa": "^2.0.0",
+    "workbox-window": "^7.4.1",
     "zod": "^4.1.8",
     "zustand": "^5.0.8"
   },

@@ -2,16 +2,31 @@
   "name": "Tchat",
   "short_name": "Tchat",
   "description": "A calmer space to stay close.",
-  "start_url": "./",
+  "id": "/tchat/",
+  "start_url": "/tchat/",
+  "scope": "/tchat/",
   "display": "standalone",
+  "categories": ["social", "communication"],
   "background_color": "#f6f8f6",
   "theme_color": "#168f78",
   "icons": [
     {
-      "src": "./tchat-mark.svg",
-      "sizes": "any",
+      "src": "./icon-192.svg",
+      "sizes": "192x192",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
     }
   ]
 }
