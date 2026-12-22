@@ -89,6 +89,8 @@ The workflow builds with the repository-specific Vite base path. `HashRouter` ke
 | Responsive Tchat branding and light/dark theme | Done | Includes system-following default and manual theme toggle. |
 | English and French UI | Done | Language selection is persisted locally. |
 | Email OTP and magic-link authentication | Done | Requires Supabase Auth and email template configuration. |
+| Email/password sign-up, sign-in, and reset | Done | Works with confirmation disabled for tests; production should keep confirmation enabled. |
+| Email rate-limit cooldown and resend countdown | Done | Maps 429 and `over_email_send_rate_limit` to localized retry guidance. |
 | Profile onboarding | Done | Unique username, display name, and About text. |
 | Profile avatar upload, crop, and compression | Not done | No upload controls are shown. |
 | Secure direct conversations | Done | Username lookup/open through a database RPC, RLS-protected text messages. |

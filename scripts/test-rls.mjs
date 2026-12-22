@@ -30,15 +30,20 @@ try {
   for (let index = 0; index < 3; index += 1) {
     const email = `tchat-rls-${randomUUID()}@example.invalid`;
     const password = randomBytes(32).toString('base64url');
-    const { data, error } = await admin.auth.admin.createUser({
+    const publicSignUpClient = createClientWithKey(anonKey);
+    const { data, error } = await publicSignUpClient.auth.signUp({
       email,
       password,
-      email_confirm: true,
+      options: { data: { display_name: `RLS test ${index + 1}` } },
     });
-    assert(!error && data.user, 'Could not create isolated RLS test accounts.');
+    assert(!error && data.user, 'Could not create an isolated account through public email/password sign-up.');
     users.push({ id: data.user.id, email, password });
+    const signIn = await publicSignUpClient.auth.signInWithPassword({ email, password });
+    assert(!signIn.error && signIn.data.session, 'Confirmation is enabled or public sign-in failed; turn Confirm email off for this test run.');
+    const profile = await publicSignUpClient.from('profiles').select('id').eq('id', data.user.id).maybeSingle();
+    assert(!profile.error && profile.data?.id === data.user.id, 'Public sign-up did not create a readable profile row.');
   }
-  reportPassed('Created isolated auth test users');
+  reportPassed('Created three accounts sequentially through public email/password sign-up; profile trigger produced profile rows');
 
   const [userA, userB, userC] = users;
   const clientA = createClientWithKey(anonKey);

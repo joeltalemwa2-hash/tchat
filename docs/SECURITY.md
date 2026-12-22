@@ -59,3 +59,15 @@ browser errors.
 
 The existing helper is named `start_direct_conversation`; the requested
 `create_direct_chat` and `mark_read` functions do not exist in this schema.
+
+## Stage 0 auth hardening
+
+- Email/password sign-in and sign-up use Supabase Auth; browser code receives
+  only the public anon key.
+- OTP and password reset requests map HTTP 429 and
+  `over_email_send_rate_limit` responses to localized retry guidance.
+- OTP resend is disabled for 60 seconds and all Auth submit handlers ignore
+  duplicate submits while a request is pending.
+- Email confirmation is controlled in Supabase Auth settings. Test environments
+  may temporarily disable it; production must enable it.
+- Password reset uses Supabase's recovery flow and redirect allowlist.
